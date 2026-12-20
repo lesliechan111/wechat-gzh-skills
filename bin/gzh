@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# gzh 入口：总在宿主 Mac 上运行（工作区、Chrome、sips、bun 都在那边）。
+# 在 Linux 沙盒里自动经 hostrun 转发；在 Mac 上直接运行。
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [[ "$(uname -s)" != "Darwin" ]] && command -v hostrun >/dev/null 2>&1; then
+  exec hostrun python3 "$ROOT/gzh/cli.py" "$@"
+fi
+exec python3 "$ROOT/gzh/cli.py" "$@"
